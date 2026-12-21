@@ -1,12 +1,16 @@
 function getComputerChoice() {
   let computerChoice = Math.floor(Math.random() * 3);
-  return computerChoice === 0 ? "rock" : computerChoice === 1 ? "paper" : "scissors";
+  computerChoice = computerChoice === 0 ? "rock" : computerChoice === 1 ? "paper" : "scissors";
+  console.log("Computer chose", computerChoice);
+  return computerChoice;
 }
 
 
 
 function getHumanChoice() {
-  return prompt("Please choose rock, paper, or scissors:");
+  let userChoice = prompt("Please choose rock, paper, or scissors:");
+  console.log("You choose", userChoice);
+  return userChoice;
 }
 
 
@@ -49,6 +53,7 @@ function playGame() {
     const humanSelection = getHumanChoice();
     const computerSelection = getComputerChoice();
     playRound(humanSelection, computerSelection);
+    console.log(`Score: You: ${humanScore}-${computerScore} Computer`);
   }
 
   if (humanScore == computerScore) {
