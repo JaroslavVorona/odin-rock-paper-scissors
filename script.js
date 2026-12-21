@@ -1,15 +1,19 @@
 function getComputerChoice() {
   let computerChoice = Math.floor(Math.random() * 3);
+
   computerChoice = computerChoice === 0 ? "rock" : computerChoice === 1 ? "paper" : "scissors";
   console.log("Computer chose", computerChoice);
+
   return computerChoice;
 }
 
 
 
 function getHumanChoice() {
-  let userChoice = prompt("Please choose rock, paper, or scissors:");
+  let userChoice = prompt("Please choose rock, paper, or scissors:").toLowerCase();
+
   console.log("You choose", userChoice);
+
   return userChoice;
 }
 
@@ -21,7 +25,6 @@ function playGame() {
   let humanScore = 0;
 
   function playRound(humanChoice, computerChoice) {
-    humanChoice = humanChoice.toLowerCase();
 
     if (humanChoice == computerChoice) {
       console.log("It's a tie!");
@@ -52,7 +55,9 @@ function playGame() {
   for (let i = 0; i < 5; i++) {
     const humanSelection = getHumanChoice();
     const computerSelection = getComputerChoice();
+
     playRound(humanSelection, computerSelection);
+
     console.log(`Score: You: ${humanScore}-${computerScore} Computer`);
   }
 
