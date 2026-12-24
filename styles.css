@@ -1,0 +1,37 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    text-align: center;
+}
+
+button {
+    margin-top: 20px;
+    width:100px;
+    height: 30px;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: lightgray;
+    color: black;
+}
+
+.rock-btn {
+    background-color: gray;
+    color: white;
+
+}
+
+.paper-btn {
+    background-color: white;
+    color: black;
+}
+
+.scissors-btn {
+    background-color: goldenrod;
+    color: white;
+}
