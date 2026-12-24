@@ -1,3 +1,19 @@
+let computerScore = 0;
+let userScore = 0;
+
+let gameNumber = 1;
+
+let scoreText = document.querySelector("h1");
+let introText = document.querySelector("p");
+
+let rockBtn = document.querySelector(".rock-btn");
+let paperBtn = document.querySelector(".paper-btn");
+let scissorsBtn = document.querySelector(".scissors-btn");
+
+let historyText = document.querySelector(".history");
+
+
+
 function getComputerChoice() {
   let computerChoice = Math.floor(Math.random() * 3);
 
@@ -48,23 +64,6 @@ function playRound(userChoice, computerChoice) {
   historyText.appendChild(resultText);
   scoreText.textContent = `Score: You ${userScore}-${computerScore} Computer`;
 }
-
-
-
-let computerScore = 0;
-let userScore = 0;
-
-let gameNumber = 1;
-
-let scoreText = document.querySelector("h1");
-let introText = document.querySelector("p");
-
-let rockBtn = document.querySelector(".rock-btn");
-let paperBtn = document.querySelector(".paper-btn");
-let scissorsBtn = document.querySelector(".scissors-btn");
-
-let historyText = document.querySelector(".history");
-
 
 
 
