@@ -2,74 +2,132 @@ function getComputerChoice() {
   let computerChoice = Math.floor(Math.random() * 3);
 
   computerChoice = computerChoice === 0 ? "rock" : computerChoice === 1 ? "paper" : "scissors";
-  console.log("Computer chose", computerChoice);
 
   return computerChoice;
 }
 
 
 
-function getHumanChoice() {
-  let userChoice = prompt("Please choose rock, paper, or scissors:").toLowerCase();
+function showComputerChoice(computerChoice) {
+  let computerChoiceText = document.createElement("p");
 
-  console.log("You choose", userChoice);
+  computerChoiceText.textContent = "Computer chooses " + computerChoice;
 
-  return userChoice;
+  historyText.appendChild(computerChoiceText);
 }
 
 
 
-function playGame() {
+function playRound(userChoice, computerChoice) {
+  let resultText = document.createElement("p");
 
-  let computerScore = 0;
-  let humanScore = 0;
-
-  function playRound(humanChoice, computerChoice) {
-
-    if (humanChoice == computerChoice) {
-      console.log("It's a tie!");
-    } else if (humanChoice == "rock" && computerChoice == "scissors") {
-      console.log("You win! Rock smashes scissors.");
-      humanScore++;
-    } else if (humanChoice == "rock" && computerChoice == "paper") {
-      console.log("You lose! Paper covers rock.");
-      computerScore++;
-    } else if (humanChoice == "paper" && computerChoice == "rock") {
-      console.log("You win! Paper covers rock.");
-      humanScore++;
-    } else if (humanChoice == "paper" && computerChoice == "scissors") {
-      console.log("You lose! Scissors cut paper");
-      computerScore++;
-    } else if (humanChoice == "scissors" && computerChoice == "paper") {
-      console.log("You win! Scissors cut paper");
-      humanScore++;
-    } else if (humanChoice == "scissors" && computerChoice == "rock") {
-      console.log("You lose! Rock smashes scissors.");
-      computerScore++;
-    } else {
-      console.log("Something went wrong with that input.");
-    }
+  if (userChoice == computerChoice) {
+    resultText.textContent = "It's a tie!";
+  } else if (userChoice == "rock" && computerChoice == "scissors") {
+    resultText.textContent = "You win! Rock smashes scissors.";
+    userScore++;
+  } else if (userChoice == "rock" && computerChoice == "paper") {
+    resultText.textContent = "You lose! Paper covers rock.";
+    computerScore++;
+  } else if (userChoice == "paper" && computerChoice == "rock") {
+    resultText.textContent = "You win! Paper covers rock.";
+    userScore++;
+  } else if (userChoice == "paper" && computerChoice == "scissors") {
+    resultText.textContent = "You lose! Scissors cut paper";
+    computerScore++;
+  } else if (userChoice == "scissors" && computerChoice == "paper") {
+    resultText.textContent = "You win! Scissors cut paper";
+    userScore++;
+  } else if (userChoice == "scissors" && computerChoice == "rock") {
+    resultText.textContent = "You lose! Rock smashes scissors.";
+    computerScore++;
+  } else {
+    resultText.textContent = "Something went wrong with that input.";
   }
 
-
-  for (let i = 0; i < 5; i++) {
-    const humanSelection = getHumanChoice();
-    const computerSelection = getComputerChoice();
-
-    playRound(humanSelection, computerSelection);
-
-    console.log(`Score: You: ${humanScore}-${computerScore} Computer`);
-  }
-
-  if (humanScore == computerScore) {
-    console.log(`It's a tie game! Final score: ${humanScore}-${computerScore}`);
-  } else if (humanScore > computerScore) {
-    console.log(`You win the game! Final score: ${humanScore}-${computerScore}`);
-  } else if (humanScore < computerScore) {
-    console.log(`Computer wins the game! Final score: ${humanScore}-${computerScore}`);
-  }
+  historyText.appendChild(resultText);
+  scoreText.textContent = `Score: You ${userScore}-${computerScore} Computer`;
 }
 
 
 
-playGame();
+let computerScore = 0;
+let userScore = 0;
+
+let gameNumber = 1;
+
+let scoreText = document.querySelector("h1");
+let introText = document.querySelector("p");
+
+let rockBtn = document.querySelector(".rock-btn");
+let paperBtn = document.querySelector(".paper-btn");
+let scissorsBtn = document.querySelector(".scissors-btn");
+
+let historyText = document.querySelector(".history");
+
+
+
+
+rockBtn.addEventListener("click", () => {
+  introText.remove();
+
+  let gameStartText = document.createElement("p");
+  gameStartText.textContent = `======== GAME ${gameNumber} ========`;
+  historyText.appendChild(gameStartText);
+
+  let userChoice = "rock";
+
+  let userChoiceText = document.createElement("p");
+  userChoiceText.textContent = "You choose rock";
+  historyText.appendChild(userChoiceText);
+
+  let computerChoice = getComputerChoice();
+  showComputerChoice(computerChoice);
+
+  playRound(userChoice, computerChoice);
+  gameNumber++;
+})
+
+
+
+paperBtn.addEventListener("click", () => {
+  introText.remove();
+
+  let gameStartText = document.createElement("p");
+  gameStartText.textContent = `======== GAME ${gameNumber} ========`;
+  historyText.appendChild(gameStartText);
+
+  let userChoice = "paper";
+
+  let userChoiceText = document.createElement("p");
+  userChoiceText.textContent = "You choose paper";
+  historyText.appendChild(userChoiceText);
+
+  let computerChoice = getComputerChoice();
+  showComputerChoice(computerChoice);
+
+  playRound(userChoice, computerChoice);
+  gameNumber++;
+})
+
+
+
+scissorsBtn.addEventListener("click", () => {
+  introText.remove();
+
+  let gameStartText = document.createElement("p");
+  gameStartText.textContent = `======== GAME ${gameNumber} ========`;
+  historyText.appendChild(gameStartText);
+
+  let userChoice = "scissors";
+
+  let userChoiceText = document.createElement("p");
+  userChoiceText.textContent = "You choose scissors";
+  historyText.appendChild(userChoiceText);
+
+  let computerChoice = getComputerChoice();
+  showComputerChoice(computerChoice);
+
+  playRound(userChoice, computerChoice);
+  gameNumber++;
+})
